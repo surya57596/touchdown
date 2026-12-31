@@ -138,7 +138,10 @@ fn changed(root: &Path) -> Result<usize> {
         return Ok(0);
     }
     git::check_settings(root)?;
-    Ok(git::run(root, &["status", "--porcelain", "--no-renames"])?.lines().filter(|l| !l.is_empty()).count())
+    Ok(git::run(root, &["status", "--porcelain", "--no-renames", "--untracked-files=all"])?
+        .lines()
+        .filter(|l| !l.is_empty())
+        .count())
 }
 
 pub fn ago(t: u64) -> String {

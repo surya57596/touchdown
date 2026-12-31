@@ -14,6 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com), and versions 
 - Commands without internet fail at once when Cargo, npm or uv wants to download something. Before, Cargo tried for 11 seconds and npm for more than a minute
 - `touchdown brain` says "1 file" and no longer "1 files". Thanks to @isMeeet
 - In Elixir files Touchdown also finds what is defined with `defprotocol`, `defguard`, `defguardp`, `defmacrop` and `defdelegate`. Thanks to @isMeeet
+- "Review my changes" now counts each file inside a new folder instead of counting the whole folder as 1 file
 
 ## 0.14.0 - 2026-12-31
 

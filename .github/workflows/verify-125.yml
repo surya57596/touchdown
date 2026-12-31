@@ -1,0 +1,32 @@
+name: Verify issue 125
+on:
+  push:
+    branches: [verify/125-ideas]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+      - name: Install and verify Linux environment
+        run: |
+          uname -a
+          cat /etc/os-release | grep PRETTY_NAME || true
+          sudo apt-get update && sudo apt-get install -y bubblewrap build-essential git
+          if [ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+          bwrap --unshare-all --ro-bind / / true
+          git --version
+          gcc --version | head -n 1
+          bwrap --version
+      - name: Install Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          rustc --version
+          cargo --version
+      - name: Run ideas tests
+        run: cargo test -p touchdown-core --lib ideas --locked
